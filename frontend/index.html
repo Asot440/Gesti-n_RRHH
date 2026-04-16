@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGRH | Sistema de Gestion de Recursos Humanos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-block">
+                <p class="eyebrow">SGRH</p>
+                <h1>Centro de control RRHH</h1>
+                <p class="brand-copy">Una vista operativa para personas, estructura y seguimiento diario.</p>
+            </div>
+
+            <nav class="nav-list" aria-label="Modulos del sistema">
+                <button class="nav-item is-active" data-section="dashboard">Dashboard</button>
+                <button class="nav-item" data-section="employees">Empleados</button>
+                <button class="nav-item" data-section="departments">Departamentos</button>
+                <button class="nav-item" data-section="compensation">Titulos y salarios</button>
+                <button class="nav-item" data-section="incidents">Incidencias RRHH</button>
+            </nav>
+
+            <div class="sidebar-card weather-card">
+                <div>
+                    <p class="card-label">Pulso ambiental</p>
+                    <strong id="weather-temperature">--</strong>
+                </div>
+                <p id="weather-meta">Cargando clima local</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Operacion diaria</p>
+                    <h2 id="section-title">Dashboard</h2>
+                </div>
+                <div class="date-chip">
+                    <span>Fecha</span>
+                    <strong id="current-date">--</strong>
+                </div>
+            </header>
+
+            <section id="dashboard" class="module-section is-visible">
+                <div class="dashboard-hero panel">
+                    <div id="dashboard-hero-content" class="hero-copy"></div>
+                    <div class="hero-side">
+                        <div id="dashboard-metrics" class="metrics-grid"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel span-2">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Acceso rapido</p>
+                                <h3>Consultas clave del dia</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-actions" class="action-grid"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Incorporacion</p>
+                                <h3>Altas recientes</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-hires" class="stack-list"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Capacidad</p>
+                                <h3>Distribucion por departamento</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-departments" class="bar-list"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Compensacion</p>
+                                <h3>Top de titulos salariales</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-salary-compare" class="stack-list"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Balance</p>
+                                <h3>Distribucion activa por genero</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-gender" class="split-pills"></div>
+                    </article>
+
+                    <article class="panel span-2">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Seguimiento</p>
+                                <h3>Incidencias abiertas</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-incidents" class="incident-preview-grid"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="employees" class="module-section">
+                <div class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Empleados</p>
+                            <h3>Listado, busqueda y detalle</h3>
+                        </div>
+                        <form id="employee-search-form" class="inline-form">
+                            <input id="employee-search-input" type="search" placeholder="Buscar por nombre o numero">
+                            <button type="submit" class="primary-button">Buscar</button>
+                        </form>
+                    </div>
+
+                    <div class="employee-layout">
+                        <div class="table-panel">
+                            <div id="employees-list" class="table-shell"></div>
+                        </div>
+                        <aside id="employee-detail" class="detail-panel">
+                            <div class="empty-state">Selecciona un empleado para ver su detalle.</div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section id="departments" class="module-section">
+                <div class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Departamentos</p>
+                            <h3>Listado y filtros operativos</h3>
+                        </div>
+                        <form id="department-search-form" class="inline-form">
+                            <input id="department-search-input" type="search" placeholder="Filtrar por nombre de departamento">
+                            <button type="submit" class="primary-button">Filtrar</button>
+                        </form>
+                    </div>
+                    <div id="departments-grid" class="department-grid"></div>
+                </div>
+            </section>
+
+            <section id="compensation" class="module-section">
+                <div class="module-grid">
+                    <article class="panel span-2">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Comparativo</p>
+                                <h3>Titulos y salarios vigentes</h3>
+                            </div>
+                        </div>
+                        <div id="compensation-overview" class="table-shell"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Historial</p>
+                                <h3>Consulta individual</h3>
+                            </div>
+                        </div>
+                        <form id="compensation-history-form" class="stack-form">
+                            <label>
+                                Numero de empleado
+                                <input id="compensation-employee-input" type="number" min="10001" placeholder="Ej. 10001">
+                            </label>
+                            <button type="submit" class="primary-button">Ver historial</button>
+                        </form>
+                        <div id="compensation-history" class="history-panel">
+                            <div class="empty-state">Consulta un numero de empleado para revisar titulos y salarios historicos.</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="incidents" class="module-section">
+                <div class="module-grid">
+                    <article class="panel">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Registro</p>
+                                <h3>Crear o editar incidencia</h3>
+                            </div>
+                        </div>
+                        <form id="incident-form" class="stack-form">
+                            <input id="incident-id" type="hidden">
+                            <label>
+                                Empleado
+                                <input id="incident-employee-id" type="number" placeholder="Numero de empleado">
+                            </label>
+                            <label>
+                                Tipo
+                                <input id="incident-type" type="text" placeholder="Compensacion, asistencia, onboarding..." required>
+                            </label>
+                            <label>
+                                Fecha
+                                <input id="incident-date" type="date" required>
+                            </label>
+                            <label>
+                                Descripcion
+                                <textarea id="incident-description" rows="4" placeholder="Detalle de la incidencia" required></textarea>
+                            </label>
+                            <label>
+                                Estatus
+                                <select id="incident-estatus" required>
+                                    <option value="Abierta">Abierta</option>
+                                    <option value="En seguimiento">En seguimiento</option>
+                                    <option value="Cerrada">Cerrada</option>
+                                </select>
+                            </label>
+                            <div class="form-actions">
+                                <button type="submit" class="primary-button">Guardar incidencia</button>
+                                <button id="incident-reset" type="button" class="ghost-button">Limpiar</button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <article class="panel span-2">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Seguimiento</p>
+                                <h3>Listado editable de incidencias RRHH</h3>
+                            </div>
+                            <form id="incident-search-form" class="inline-form">
+                                <input id="incident-search-input" type="search" placeholder="Buscar incidencias">
+                                <button type="submit" class="primary-button">Buscar</button>
+                            </form>
+                        </div>
+                        <div id="incidents-list" class="incident-list"></div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="app-message" class="app-message" aria-live="polite"></div>
+    <script src="./app.js"></script>
+</body>
+</html>
