@@ -88,6 +88,10 @@ textarea {
     transition: border-color 160ms ease, background 160ms ease;
 }
 
+select option {
+    color: #000;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -104,6 +108,8 @@ textarea:focus {
 }
 
 .sidebar {
+    display: flex;
+    flex-direction: column;
     padding: 2rem 1.35rem;
     border-right: 1px solid var(--line);
     background: rgba(6, 18, 28, 0.76);
@@ -181,6 +187,12 @@ textarea:focus {
     background: rgba(255, 255, 255, 0.04);
 }
 
+.sidebar-footer {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: auto;
+}
+
 .weather-card strong {
     display: block;
     font-size: 2rem;
@@ -213,10 +225,13 @@ textarea:focus {
 }
 
 .date-chip {
-    min-width: 210px;
     padding: 0.9rem 1rem;
     border-radius: var(--radius-lg);
     background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-date-chip {
+    min-width: 0;
 }
 
 .date-chip span {
@@ -323,8 +338,12 @@ textarea:focus {
 }
 
 .metrics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
+}
+
+.dashboard-metrics-panel {
+    margin-bottom: 1.15rem;
 }
 
 .metric-card,
@@ -373,6 +392,10 @@ textarea:focus {
 
 .span-2 {
     grid-column: span 2;
+}
+
+.span-3 {
+    grid-column: 1 / -1;
 }
 
 .jump-button,

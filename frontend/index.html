@@ -13,9 +13,9 @@
     <div class="app-shell">
         <aside class="sidebar">
             <div class="brand-block">
-                <p class="eyebrow">SGRH</p>
+                <p class="eyebrow"></p>
                 <h1>Centro de control RRHH</h1>
-                <p class="brand-copy">Una vista operativa para personas, estructura y seguimiento diario.</p>
+                <p class="brand-copy">Una vista de empleados y seguimiento diario.</p>
             </div>
 
             <nav class="nav-list" aria-label="Modulos del sistema">
@@ -26,58 +26,38 @@
                 <button class="nav-item" data-section="incidents">Incidencias RRHH</button>
             </nav>
 
-            <div class="sidebar-card weather-card">
-                <div>
-                    <p class="card-label">Pulso ambiental</p>
-                    <strong id="weather-temperature">--</strong>
+            <div class="sidebar-footer">
+                <div class="sidebar-card weather-card">
+                    <div>
+                        <p class="card-label">Temperatura</p>
+                        <strong id="weather-temperature">--</strong>
+                    </div>
+                    <p id="weather-meta">Cargando clima local</p>
                 </div>
-                <p id="weather-meta">Cargando clima local</p>
+
+                <div class="date-chip sidebar-date-chip">
+                    <span>Fecha</span>
+                    <strong id="current-date">--</strong>
+                </div>
             </div>
         </aside>
 
         <main class="content">
             <header class="topbar">
                 <div>
-                    <p class="eyebrow">Operacion diaria</p>
+                    <p class="eyebrow"></p>
                     <h2 id="section-title">Dashboard</h2>
-                </div>
-                <div class="date-chip">
-                    <span>Fecha</span>
-                    <strong id="current-date">--</strong>
                 </div>
             </header>
 
             <section id="dashboard" class="module-section is-visible">
-                <div class="dashboard-hero panel">
-                    <div id="dashboard-hero-content" class="hero-copy"></div>
-                    <div class="hero-side">
-                        <div id="dashboard-metrics" class="metrics-grid"></div>
-                    </div>
+                <div class="panel dashboard-metrics-panel">
+                    <div id="dashboard-metrics" class="metrics-grid"></div>
                 </div>
 
                 <div class="dashboard-grid">
-                    <article class="panel span-2">
-                        <div class="section-heading">
-                            <div>
-                                <p class="eyebrow">Acceso rapido</p>
-                                <h3>Consultas clave del dia</h3>
-                            </div>
-                        </div>
-                        <div id="dashboard-actions" class="action-grid"></div>
-                    </article>
-
                     <article class="panel">
-                        <div class="section-heading">
-                            <div>
-                                <p class="eyebrow">Incorporacion</p>
-                                <h3>Altas recientes</h3>
-                            </div>
-                        </div>
-                        <div id="dashboard-hires" class="stack-list"></div>
-                    </article>
-
-                    <article class="panel">
-                        <div class="section-heading">
+                        <div class="section-heading dashboard-card-heading">
                             <div>
                                 <p class="eyebrow">Capacidad</p>
                                 <h3>Distribucion por departamento</h3>
@@ -87,7 +67,7 @@
                     </article>
 
                     <article class="panel">
-                        <div class="section-heading">
+                        <div class="section-heading dashboard-card-heading">
                             <div>
                                 <p class="eyebrow">Compensacion</p>
                                 <h3>Top de titulos salariales</h3>
@@ -97,16 +77,16 @@
                     </article>
 
                     <article class="panel">
-                        <div class="section-heading">
+                        <div class="section-heading dashboard-card-heading">
                             <div>
-                                <p class="eyebrow">Balance</p>
-                                <h3>Distribucion activa por genero</h3>
+                                <p class="eyebrow">Incorporacion</p>
+                                <h3>Altas recientes</h3>
                             </div>
                         </div>
-                        <div id="dashboard-gender" class="split-pills"></div>
+                        <div id="dashboard-hires" class="stack-list"></div>
                     </article>
 
-                    <article class="panel span-2">
+                    <article class="panel span-3">
                         <div class="section-heading">
                             <div>
                                 <p class="eyebrow">Seguimiento</p>

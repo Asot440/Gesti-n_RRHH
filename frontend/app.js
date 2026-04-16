@@ -34,13 +34,10 @@ function cacheElements() {
     refs.weatherMeta = document.getElementById("weather-meta");
     refs.appMessage = document.getElementById("app-message");
 
-    refs.dashboardHeroContent = document.getElementById("dashboard-hero-content");
     refs.dashboardMetrics = document.getElementById("dashboard-metrics");
-    refs.dashboardActions = document.getElementById("dashboard-actions");
     refs.dashboardHires = document.getElementById("dashboard-hires");
     refs.dashboardDepartments = document.getElementById("dashboard-departments");
     refs.dashboardSalaryCompare = document.getElementById("dashboard-salary-compare");
-    refs.dashboardGender = document.getElementById("dashboard-gender");
     refs.dashboardIncidents = document.getElementById("dashboard-incidents");
 
     refs.employeeSearchForm = document.getElementById("employee-search-form");
@@ -124,7 +121,6 @@ async function initializeApp() {
 
 function setSkeletons() {
     refs.dashboardMetrics.innerHTML = skeletonCards(4);
-    refs.dashboardActions.innerHTML = skeletonCards(3);
     refs.dashboardHires.innerHTML = skeletonRows(3);
     refs.dashboardDepartments.innerHTML = skeletonRows(3);
     refs.dashboardSalaryCompare.innerHTML = skeletonRows(3);
@@ -204,26 +200,7 @@ async function loadDashboard() {
 }
 
 function renderDashboard(data) {
-    const { metrics, highlights, recentHires, departmentHeadcount, salaryByTitle, genderDistribution, incidentsSnapshot } = data;
-    const largestDepartmentLabel = highlights.largestDepartment
-        ? `${highlights.largestDepartment.dept_name} concentra ${numberFormatter.format(highlights.largestDepartment.total)} personas activas.`
-        : "No hay datos de departamentos disponibles.";
-    const highestPaidTitleLabel = highlights.highestPaidTitle
-        ? `El titulo mejor remunerado hoy es ${highlights.highestPaidTitle.title}.`
-        : "No hay comparativo salarial disponible.";
-
-    refs.dashboardHeroContent.innerHTML = `
-        <div>
-            <p class="eyebrow">Dashboard</p>
-            <h3>Vista central del sistema de gestion de recursos humanos</h3>
-            <p>Supervisa personas activas, focos operativos y senales salariales en un solo lugar. El tablero prioriza decisiones rapidas sin perder el detalle de empleados, departamentos e incidencias.</p>
-        </div>
-        <div class="hero-badges">
-            <div class="hero-badge">${largestDepartmentLabel}</div>
-            <div class="hero-badge">${highestPaidTitleLabel}</div>
-            <div class="hero-badge">Ultima alta visible: ${highlights.newestHire ? escapeHtml(fullName(highlights.newestHire)) : "Sin dato"}.</div>
-        </div>
-    `;
+    const { metrics, recentHires, departmentHeadcount, salaryByTitle, incidentsSnapshot } = data;
 
     refs.dashboardMetrics.innerHTML = [
         metricCard("Total empleados", metrics.totalEmployees, "Base historica completa"),
@@ -231,24 +208,6 @@ function renderDashboard(data) {
         metricCard("Departamentos", metrics.departments, "Estructura organizacional actual"),
         metricCard("Salario promedio", currencyFormatter.format(metrics.avgSalary), "Promedio de salarios vigentes")
     ].join("");
-
-    refs.dashboardActions.innerHTML = `
-        <div class="action-card">
-            <h4>Explorar empleados</h4>
-            <p>Busca por nombre o numero y abre el detalle con historial inmediato.</p>
-            <button class="jump-button" data-jump-section="employees">Ir a empleados</button>
-        </div>
-        <div class="action-card">
-            <h4>Comparar estructura</h4>
-            <p>Revisa rapidamente dotacion, salario promedio y managers activos por area.</p>
-            <button class="jump-button" data-jump-section="departments">Ver departamentos</button>
-        </div>
-        <div class="action-card">
-            <h4>Atender incidencias</h4>
-            <p>${numberFormatter.format(metrics.openIncidents)} incidencias abiertas requieren seguimiento de RRHH.</p>
-            <button class="jump-button" data-jump-section="incidents">Gestionar incidencias</button>
-        </div>
-    `;
 
     refs.dashboardHires.innerHTML = recentHires.map((hire) => `
         <div class="stack-item">
@@ -275,10 +234,6 @@ function renderDashboard(data) {
                 <span>Promedio actual</span>
             </div>
         </div>
-    `).join("");
-
-    refs.dashboardGender.innerHTML = genderDistribution.map((item) => `
-        <div class="pill">${item.gender === "M" ? "Masculino" : "Femenino"}: ${numberFormatter.format(item.total)}</div>
     `).join("");
 
     refs.dashboardIncidents.innerHTML = incidentsSnapshot.length
@@ -455,8 +410,7 @@ async function loadDepartments(search = "") {
                 <strong>${numberFormatter.format(department.current_headcount)}</strong>
                 <p>Personas activas</p>
                 <div class="tag-row">
-                    <span class="tag">Managers activos: ${numberFormatter.format(department.active_managers)}</span>
-                    <span class="tag">Promedio: ${currencyFormatter.format(department.avg_salary)}</span>
+                    <span class="tag">Salario promedio: ${currencyFormatter.format(department.avg_salary)}</span>
                 </div>
             </article>
         `).join("")
