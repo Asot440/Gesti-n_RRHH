@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-theme="dark">
     <div class="app-shell">
         <aside class="sidebar">
             <div class="brand-block">
@@ -38,6 +38,14 @@
                 <div class="date-chip sidebar-date-chip">
                     <span>Fecha</span>
                     <strong id="current-date">--</strong>
+                </div>
+
+                <div class="sidebar-card theme-card">
+                    <span class="theme-card-label">Tema</span>
+                    <div class="theme-toggle" role="group" aria-label="Selector de tema">
+                        <button id="theme-dark" class="theme-button is-active" type="button" data-theme-value="dark">Oscuro</button>
+                        <button id="theme-light" class="theme-button" type="button" data-theme-value="light">Claro</button>
+                    </div>
                 </div>
             </div>
         </aside>

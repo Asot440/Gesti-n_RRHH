@@ -1,7 +1,20 @@
 :root {
     --bg: #07131d;
+    --bg-gradient: linear-gradient(135deg, #051018 0%, #07131d 38%, #0a1a28 100%);
+    --bg-spot-a: rgba(84, 210, 198, 0.16);
+    --bg-spot-b: rgba(255, 159, 90, 0.18);
+    --blob-a: rgba(255, 159, 90, 0.18);
+    --blob-b: rgba(84, 210, 198, 0.14);
     --panel: rgba(10, 24, 36, 0.88);
     --panel-strong: rgba(15, 36, 52, 0.98);
+    --sidebar-bg: rgba(6, 18, 28, 0.76);
+    --input-bg: rgba(255, 255, 255, 0.04);
+    --input-bg-focus: rgba(255, 255, 255, 0.07);
+    --input-border: rgba(255, 255, 255, 0.08);
+    --chip-bg: rgba(255, 255, 255, 0.06);
+    --card-bg-soft: rgba(255, 255, 255, 0.04);
+    --card-bg-strong: rgba(255, 255, 255, 0.05);
+    --brand-sheen: linear-gradient(155deg, rgba(255, 159, 90, 0.12), rgba(84, 210, 198, 0.08));
     --line: rgba(176, 206, 223, 0.14);
     --text: #f5f7fb;
     --muted: #97adba;
@@ -18,6 +31,35 @@
     --radius-sm: 12px;
 }
 
+body[data-theme="light"] {
+    --bg: #eef3f7;
+    --bg-gradient: linear-gradient(135deg, #fdfdf8 0%, #eef3f7 42%, #e3edf5 100%);
+    --bg-spot-a: rgba(33, 135, 125, 0.14);
+    --bg-spot-b: rgba(218, 120, 41, 0.16);
+    --blob-a: rgba(231, 165, 110, 0.28);
+    --blob-b: rgba(82, 160, 153, 0.18);
+    --panel: rgba(255, 255, 255, 0.86);
+    --panel-strong: rgba(255, 255, 255, 0.94);
+    --sidebar-bg: rgba(242, 247, 250, 0.9);
+    --input-bg: rgba(12, 41, 58, 0.04);
+    --input-bg-focus: rgba(12, 41, 58, 0.08);
+    --input-border: rgba(17, 47, 63, 0.12);
+    --chip-bg: rgba(10, 40, 58, 0.06);
+    --card-bg-soft: rgba(8, 35, 52, 0.04);
+    --card-bg-strong: rgba(8, 35, 52, 0.06);
+    --brand-sheen: linear-gradient(155deg, rgba(255, 185, 128, 0.24), rgba(99, 192, 184, 0.14));
+    --line: rgba(17, 47, 63, 0.12);
+    --text: #163142;
+    --muted: #597383;
+    --accent: #d97a36;
+    --accent-strong: #ef9a58;
+    --teal: #21877d;
+    --lime: #8bb04f;
+    --danger: #d75a5d;
+    --warning: #cf9c2d;
+    --shadow: 0 22px 46px rgba(28, 63, 84, 0.12);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -32,9 +74,9 @@ body {
     color: var(--text);
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
     background:
-        radial-gradient(circle at top left, rgba(84, 210, 198, 0.16), transparent 30%),
-        radial-gradient(circle at right 10%, rgba(255, 159, 90, 0.18), transparent 26%),
-        linear-gradient(135deg, #051018 0%, #07131d 38%, #0a1a28 100%);
+        radial-gradient(circle at top left, var(--bg-spot-a), transparent 30%),
+        radial-gradient(circle at right 10%, var(--bg-spot-b), transparent 26%),
+        var(--bg-gradient);
 }
 
 body::before,
@@ -52,7 +94,7 @@ body::before {
     height: 14rem;
     top: 8%;
     right: 12%;
-    background: rgba(255, 159, 90, 0.18);
+    background: var(--blob-a);
 }
 
 body::after {
@@ -60,7 +102,7 @@ body::after {
     height: 20rem;
     bottom: -4rem;
     left: -3rem;
-    background: rgba(84, 210, 198, 0.14);
+    background: var(--blob-b);
 }
 
 button,
@@ -80,8 +122,8 @@ select,
 textarea {
     width: 100%;
     color: var(--text);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
     border-radius: var(--radius-sm);
     padding: 0.82rem 0.95rem;
     outline: none;
@@ -96,7 +138,7 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: rgba(84, 210, 198, 0.65);
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--input-bg-focus);
 }
 
 .app-shell {
@@ -112,15 +154,16 @@ textarea:focus {
     flex-direction: column;
     padding: 2rem 1.35rem;
     border-right: 1px solid var(--line);
-    background: rgba(6, 18, 28, 0.76);
+    background: var(--sidebar-bg);
     backdrop-filter: blur(18px);
 }
 
 .brand-block,
 .panel,
 .sidebar-card,
-.date-chip {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.date-chip,
+.theme-card {
+    border: 1px solid var(--input-border);
     box-shadow: var(--shadow);
 }
 
@@ -129,8 +172,8 @@ textarea:focus {
     margin-bottom: 1.4rem;
     border-radius: var(--radius-xl);
     background:
-        linear-gradient(155deg, rgba(255, 159, 90, 0.12), rgba(84, 210, 198, 0.08)),
-        rgba(255, 255, 255, 0.02);
+        var(--brand-sheen),
+        var(--card-bg-soft);
 }
 
 .eyebrow {
@@ -178,13 +221,13 @@ textarea:focus {
 .nav-item.is-active {
     transform: translateX(4px);
     background: linear-gradient(90deg, rgba(255, 159, 90, 0.14), rgba(84, 210, 198, 0.08));
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--input-border);
 }
 
 .sidebar-card {
     padding: 1rem;
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--card-bg-soft);
 }
 
 .sidebar-footer {
@@ -227,7 +270,7 @@ textarea:focus {
 .date-chip {
     padding: 0.9rem 1rem;
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--card-bg-soft);
 }
 
 .sidebar-date-chip {
@@ -318,8 +361,8 @@ textarea:focus {
 .tag {
     padding: 0.72rem 0.9rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--chip-bg);
+    border: 1px solid var(--input-border);
 }
 
 .metrics-grid,
@@ -354,8 +397,8 @@ textarea:focus {
 .history-block {
     padding: 1rem;
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--card-bg-strong);
+    border: 1px solid var(--input-border);
 }
 
 .metric-card span,
@@ -418,7 +461,7 @@ textarea:focus {
 .mini-button {
     color: var(--text);
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--input-border);
 }
 
 .jump-button:hover,
@@ -436,7 +479,7 @@ textarea:focus {
 .bar-track {
     height: 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--chip-bg);
     overflow: hidden;
 }
 
@@ -466,7 +509,7 @@ textarea:focus {
     overflow: auto;
     min-height: 340px;
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--input-border);
 }
 
 table {
@@ -478,13 +521,13 @@ th,
 td {
     padding: 0.95rem 0.9rem;
     text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--input-border);
 }
 
 th {
     position: sticky;
     top: 0;
-    background: rgba(8, 20, 31, 0.98);
+    background: var(--panel-strong);
     z-index: 1;
     font-size: 0.82rem;
     text-transform: uppercase;
@@ -493,7 +536,7 @@ th {
 }
 
 tr[data-employee-id]:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--card-bg-soft);
     cursor: pointer;
 }
 
@@ -536,7 +579,7 @@ tr.is-selected {
     text-align: center;
     color: var(--muted);
     border-radius: var(--radius-lg);
-    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border: 1px dashed var(--input-border);
     padding: 1rem;
 }
 
@@ -547,8 +590,8 @@ tr.is-selected {
     max-width: 360px;
     padding: 0.95rem 1rem;
     border-radius: var(--radius-md);
-    background: rgba(9, 21, 31, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--panel-strong);
+    border: 1px solid var(--input-border);
     color: var(--text);
     opacity: 0;
     transform: translateY(14px);
@@ -568,6 +611,45 @@ tr.is-selected {
 
 .app-message.is-success {
     border-color: rgba(84, 210, 198, 0.4);
+}
+
+.theme-card {
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg-soft);
+}
+
+.theme-card-label {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.theme-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.theme-button {
+    padding: 0.75rem 0.9rem;
+    border-radius: 999px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--input-border);
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.theme-button:hover {
+    transform: translateY(-1px);
+}
+
+.theme-button.is-active {
+    color: #09121b;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    border-color: transparent;
+    font-weight: 700;
 }
 
 @keyframes fadeUp {

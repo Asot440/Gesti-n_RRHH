@@ -7,6 +7,7 @@ const state = {
 
 const refs = {};
 let messageTimer = null;
+const themeStorageKey = "sgrh-theme";
 
 const currencyFormatter = new Intl.NumberFormat("es-MX", {
     style: "currency",
@@ -18,6 +19,7 @@ const numberFormatter = new Intl.NumberFormat("es-MX");
 
 document.addEventListener("DOMContentLoaded", () => {
     cacheElements();
+    initializeTheme();
     bindEvents();
     updateDateChip();
     resetIncidentForm();
@@ -32,6 +34,7 @@ function cacheElements() {
     refs.currentDate = document.getElementById("current-date");
     refs.weatherTemperature = document.getElementById("weather-temperature");
     refs.weatherMeta = document.getElementById("weather-meta");
+    refs.themeButtons = [...document.querySelectorAll("[data-theme-value]")];
     refs.appMessage = document.getElementById("app-message");
 
     refs.dashboardMetrics = document.getElementById("dashboard-metrics");
@@ -70,6 +73,10 @@ function cacheElements() {
 function bindEvents() {
     refs.navItems.forEach((item) => {
         item.addEventListener("click", () => setSection(item.dataset.section));
+    });
+
+    refs.themeButtons.forEach((button) => {
+        button.addEventListener("click", () => setTheme(button.dataset.themeValue));
     });
 
     refs.employeeSearchForm.addEventListener("submit", async (event) => {
@@ -170,6 +177,25 @@ function updateDateChip() {
         month: "long",
         day: "numeric"
     }).format(new Date());
+}
+
+function initializeTheme() {
+    const savedTheme = window.localStorage.getItem(themeStorageKey);
+    const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+    setTheme(initialTheme, false);
+}
+
+function setTheme(theme, persist = true) {
+    document.body.dataset.theme = theme;
+
+    refs.themeButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.themeValue === theme);
+        button.setAttribute("aria-pressed", button.dataset.themeValue === theme ? "true" : "false");
+    });
+
+    if (persist) {
+        window.localStorage.setItem(themeStorageKey, theme);
+    }
 }
 
 async function api(path, options = {}) {
